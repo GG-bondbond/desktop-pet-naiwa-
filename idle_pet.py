@@ -3,8 +3,20 @@
 import tkinter as tk
 from PIL import Image, ImageTk, ImageOps
 import numpy as np
-import math, time, sys, socket, os
+import math, time, sys, socket, os, platform
 from collections import deque
+
+# ====== 跨平台字体 ======
+_SYSTEM = platform.system()
+if _SYSTEM == 'Windows':
+    MENU_FONT = ('微软雅黑', 10, 'bold')
+    TRAY_FONT = ('微软雅黑', 11, 'bold')
+elif _SYSTEM == 'Darwin':
+    MENU_FONT = ('PingFang SC', 11, 'bold')
+    TRAY_FONT = ('PingFang SC', 12, 'bold')
+else:
+    MENU_FONT = ('sans-serif', 10, 'bold')
+    TRAY_FONT = ('sans-serif', 11, 'bold')
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 KEY_COLOR = '#00FF00'  # 绿幕透明色
@@ -739,7 +751,7 @@ class IdlePet:
             ]
         for label, color, action in items:
             btn = tk.Label(inner, text=label, bg=color, fg='white',
-                           font=('微软雅黑', 10, 'bold'),
+                           font=MENU_FONT,
                            padx=16, pady=5, cursor='hand2')
             btn.pack(fill='x', padx=8, pady=2)
             btn.bind('<Button-1>', lambda e, a=action: self._menu_act(a))
@@ -833,7 +845,7 @@ class IdlePet:
             tc.create_image(0, 0, image=self._tray_tk, anchor=tk.NW)
         else:
             tc.create_oval(4, 4, 28, 28, fill='#FFAA30', outline='#664400', width=2)
-            tc.create_text(16, 16, text='噜', fill='white', font=('微软雅黑', 11, 'bold'))
+            tc.create_text(16, 16, text='噜', fill='white', font=TRAY_FONT)
 
         tc.bind('<Button-1>', lambda e: self.show())
         tc.bind('<Button-3>', lambda e: self._tray_menu(e, tw))
